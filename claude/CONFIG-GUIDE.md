@@ -15,7 +15,7 @@ Claude Code discovers configuration from two places, and the distinction matters
 | `~/.claude/` | **User-level** — active in every project | `settings.json`, `commands/`, `skills/`, `agents/`, `CLAUDE.md` |
 | `<project>/.claude/` | **Project-level** — active only in that directory | Same file types, checked into the project repo |
 
-**The dotfiles repo is the source of truth for user-level config.** `~/.claude/commands` and `~/.claude/skills` are symlinks into `claude/commands/` and `claude/skills/` here (created by `setup.sh`), so every command and skill is available in every project. Edits take effect immediately — no sync step.
+**The dotfiles repo is the source of truth for user-level config.** `~/.claude/commands` is a symlink to `claude/commands/` here, and each skill in `claude/skills/` is symlinked into `~/.claude/skills/` (all created by `setup.sh`), so every command and skill is available in every project. Edits take effect immediately; a new skill needs `setup.sh` re-run to link it.
 
 ### Commands at a glance
 
@@ -47,7 +47,7 @@ behavior writes a conventional-style message), code review (`/code-review`,
 
 ### Runtime state is never config
 
-A live `~/.claude/` also contains `backups/`, `cache/`, `file-history/`, `history.jsonl`, `projects/` (session transcripts), `sessions/`, `shell-snapshots/`, `plugins/marketplaces/`, and `.credentials.json` (**OAuth credentials — never commit or share this file**). None of it belongs in version control — only `commands/` and `skills/` are symlinked from the dotfiles repo; everything else stays local to the machine.
+A live `~/.claude/` also contains `backups/`, `cache/`, `file-history/`, `history.jsonl`, `projects/` (session transcripts), `sessions/`, `shell-snapshots/`, `plugins/marketplaces/`, and `.credentials.json` (**OAuth credentials — never commit or share this file**). None of it belongs in version control — only `commands/` and the individual skills in `skills/` are symlinked from the dotfiles repo; everything else stays local to the machine.
 
 ---
 

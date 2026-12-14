@@ -28,7 +28,15 @@ fi
 # claude code
 mkdir -p ~/.claude
 link ${BASEDIR}/claude/commands ~/.claude/commands
-link ${BASEDIR}/claude/skills ~/.claude/skills
+if [ -L ~/.claude/skills ]; then
+  rm ~/.claude/skills
+  echo "unlink: ~/.claude/skills"
+fi
+mkdir -p ~/.claude/skills
+for skill in "${BASEDIR}"/claude/skills/*/; do
+  skill=${skill%/}
+  link "${skill}" ~/.claude/skills/"$(basename "${skill}")"
+done
 link ${BASEDIR}/claude/settings.json ~/.claude/settings.json
 
 touch ${BASEDIR}/zsh/env

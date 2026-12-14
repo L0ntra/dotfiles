@@ -4,7 +4,9 @@ User-level Claude Code configuration, symlinked into `~/.claude/` by
 `../setup.sh` so it applies in every project:
 
 - `commands/` → `~/.claude/commands/` — slash commands
-- `skills/` → `~/.claude/skills/` — skills
+- `skills/<name>/` → `~/.claude/skills/<name>/` — skills, each linked on its own so
+  other tools can install skills into `~/.claude/skills/` without writing into
+  this repo. Re-run `../setup.sh` after adding a skill.
 - `settings.json` → `~/.claude/settings.json` — model, theme, permission allowlist
 
 Note: Claude Code writes to `settings.json` itself (e.g. `/model` saves the
